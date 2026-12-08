@@ -1,7 +1,6 @@
 name: "Pull Request Preflight Check"
-
 on:
-  pull_request_target:
+  pull_request:
     branches:
       ["main"]
     types:
@@ -15,7 +14,8 @@ jobs:
     outputs:
       is_valid: ${{ steps.check-pr.outputs.VALID }}
     permissions:
-      pull-requests: write
+      contents: read
+      pull-requests: read
     steps:
       - name: "Get Invalid Hashes File"
         id: hash
@@ -30,10 +30,18 @@ jobs:
           pr: ${{ github.event.number }}
           invalid: ${{ fromJSON(steps.hash.outputs.json)[github.repository] }}
           fail_on_error: true
-      - name: "Comment result of validation"
-        id: comment-diff
+      - name: "Write validation result"
+        id: write-result
         if: ${{ always() }}
-        uses: carpentries/actions/comment-diff@v1
+        shell: bash
+        run: |
+          printf "${{ github.event.number }}" > NR
+          printf "${{ steps.check-pr.outputs.MSG }}" > pr-validation.md
+      - name: "Upload validation result"
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
         with:
-          pr: ${{ github.event.number }}
-          body: ${{ steps.check-pr.outputs.MSG }}
+          name: pr-validation
+          path: |
+            ${{ github.workspace }}/NR
+            ${{ github.workspace }}/pr-validation.md
