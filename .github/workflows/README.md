@@ -254,7 +254,7 @@ This series of workflows all go together and are described in the following diag
 
 ![Graph representation of a pull request](https://carpentries.github.io/sandpaper/articles/img/pr-flow.dot.svg)
 
-### Pre Flight Pull Request Validation (pr-preflight.yaml)
+### Preflight Pull Request Validation (pr-preflight.yaml)
 
 This workflow runs every time a pull request is created and its purpose is to validate that the pull request is okay to run.
 This means the following things:
@@ -265,7 +265,12 @@ This means the following things:
 3. The pull request does not contain an invalid commit hash
    (e.g. from a fork that was made before a lesson was transitioned from styles to use the Workbench).
 
-Once the checks are finished, a comment is issued to the pull request, which will allow maintainers to determine if it is safe to run the "Receive Pull Request" workflow from new contributors.
+The validation step writes its validation result to an artifact that is then used in the `pr-preflight-comment.yaml` workflow.
+
+### Preflight Pull Request Validation Comment (pr-preflight-comment.yaml)
+
+This trusted workflow runs after the PR preflight validation completes and posts the result in the base repository context.
+This separates the privileged write action from the untrusted pull request code path while keeping the comment behavior available for forked pull requests.
 
 ### Receive Pull Request (docker_pr_receive.yaml)
 

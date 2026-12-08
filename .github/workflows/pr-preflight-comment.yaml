@@ -1,0 +1,37 @@
+name: "Bot: Comment on PR Preflight Validation"
+description: "Comment on PR validation results"
+on:
+  workflow_run:
+    workflows: ["Pull Request Preflight Check"]
+    types:
+      - completed
+
+jobs:
+  comment-pr:
+    name: "Comment on PR validation"
+    if: ${{ github.event.workflow_run.conclusion != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: "Download validation artifact"
+        id: dl
+        uses: carpentries/actions/download-workflow-artifact@v1
+        with:
+          run: ${{ github.event.workflow_run.id }}
+          name: "pr-validation"
+
+      - name: "Read validation result"
+        if: ${{ steps.dl.outputs.success == 'true' }}
+        shell: bash
+        run: |
+          unzip pr-validation.zip
+          echo "NR=$(cat NR)" >> $GITHUB_ENV
+
+      - name: "Comment result of validation"
+        id: comment-diff
+        if: ${{ steps.dl.outputs.success == 'true' }}
+        uses: carpentries/actions/comment-diff@v1
+        with:
+          pr: ${{ env.NR }}
+          path: ${{ github.workspace }}/pr-validation.md

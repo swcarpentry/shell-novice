@@ -18,6 +18,11 @@ on:
         description: 'Workflow files/file extensions to clean (no wildcards, enter "" for none)'
         required: false
         default: '.yaml'
+      force-update:
+        description: 'Force update workflow files'
+        required: false
+        default: false
+        type: boolean
       clean-devc:
         description: 'Clean devcontainer files'
         required: false
@@ -97,6 +102,7 @@ jobs:
         with:
           version: ${{ github.event.inputs.version || 'latest' }}
           clean: ${{ github.event.inputs.clean || '.yaml' }}
+          force-update: ${{ github.event.inputs.force-update || 'false' }}
           token: ${{ steps.set-pat.outputs.pat || secrets.SANDPAPER_WORKFLOW }}
 
       - name: Create Pull Request
