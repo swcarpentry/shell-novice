@@ -48,7 +48,7 @@ $ wc cubane.pdb
 ```
 
 `wc` is the 'word count' command:
-it counts the number of lines, words, and characters in files (returning the values
+it counts the number of lines, words, and bytes in files (returning the values
 in that order from left to right).
 
 If we run the command `wc *.pdb`, the `*` in `*.pdb` matches zero or more characters,
@@ -87,8 +87,9 @@ $ wc -l *.pdb
  107  total
 ```
 
-The `-m` and `-w` options can also be used with the `wc` command to show
-only the number of characters or the number of words, respectively.
+Use `wc -w` to count only words, `wc -c` to count only bytes, or `wc -m` to
+count only characters. These last two counts can differ because a character
+can occupy more than one byte.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
@@ -745,7 +746,7 @@ and *only* the processed data files?
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- `wc` counts lines, words, and characters in its inputs.
+- By default, `wc` counts lines, words, and bytes in its inputs.
 - `cat` displays the contents of its inputs.
 - `sort` sorts its inputs.
 - `head` displays the first 10 lines of its input by default without additional arguments.
