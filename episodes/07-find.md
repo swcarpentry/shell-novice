@@ -546,7 +546,7 @@ $ find . -name *.txt
 We expected it to find all the text files,
 but it only prints out `./numbers.txt`.
 The problem is that the shell expands wildcard characters like `*` *before* commands run.
-Since `*.txt` in the current directory expands to `./numbers.txt`,
+With only one matching file in the current directory, `*.txt` expands to `numbers.txt`, so
 the command we actually ran was:
 
 ```bash
@@ -555,11 +555,18 @@ $ find . -name numbers.txt
 
 `find` did what we asked; we just asked for the wrong thing.
 
+What if you got an error instead? Try `echo *.txt` to see what the shell
+passed to `find`. If you saved `bear.txt` here in the species exercise,
+for example, the shell runs `find . -name bear.txt numbers.txt`.
+The `-name` option takes just one pattern, so the extra argument can
+cause an error such as `find: paths must precede expression`.
+
 To get what we want,
 let's do what we did with `grep`:
 put `*.txt` in quotes to prevent the shell from expanding the `*` wildcard.
 This way,
-`find` actually gets the pattern `*.txt`, not the expanded filename `numbers.txt`:
+`find` gets the pattern `*.txt` regardless of how many files match in the
+current directory. With the original lesson files we get:
 
 ```bash
 $ find . -name "*.txt"
