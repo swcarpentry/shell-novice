@@ -395,6 +395,13 @@ First we return to Nelle's project directory:
 $ cd ../../north-pacific-gyre/
 ```
 
+The previous loop already created `stats-` files, and `goostats.sh` will
+not overwrite them. Nelle makes a fresh directory for this run:
+
+```bash
+$ mkdir results
+```
+
 She creates a file using `nano` ...
 
 ```bash
@@ -408,25 +415,26 @@ $ nano do-stats.sh
 for datafile in "$@"
 do
     echo $datafile
-    bash goostats.sh $datafile stats-$datafile
+    bash goostats.sh "$datafile" "results/stats-$datafile"
 done
 ```
 
-She saves this in a file called `do-stats.sh`
-so that she can now re-do the first stage of her analysis by typing:
+She saves this in a file called `do-stats.sh` and redirects the list of
+input filenames to a file:
 
 ```bash
-$ bash do-stats.sh NENE*A.txt NENE*B.txt
+$ bash do-stats.sh NENE*A.txt NENE*B.txt > processed.txt
 ```
 
-She can also do this:
+She can now read the names and count them without running the analysis twice:
 
 ```bash
-$ bash do-stats.sh NENE*A.txt NENE*B.txt | wc -l
+$ cat processed.txt
+$ wc -l < processed.txt
 ```
 
-so that the output is just the number of files processed
-rather than the names of the files that were processed.
+The count tells her how many filenames the loop printed, not whether each
+analysis succeeded. Error messages still appear on the screen.
 
 One thing to note about Nelle's script is that
 it lets the person running it decide what files to process.
@@ -437,7 +445,7 @@ She could have written it as:
 for datafile in NENE*A.txt NENE*B.txt
 do
     echo $datafile
-    bash goostats.sh $datafile stats-$datafile
+    bash goostats.sh "$datafile" "results/stats-$datafile"
 done
 ```
 
@@ -608,15 +616,14 @@ cubane.pdb ethane.pdb methane.pdb octane.pdb pentane.pdb propane.pdb.pdb
 
 ## Debugging Scripts
 
-Suppose you have saved the following script in a file called `do-errors.sh`
+Suppose you have saved the following dry run in a file called `do-errors.sh`
 in Nelle's `north-pacific-gyre` directory:
 
 ```bash
-# Calculate stats for data files.
+# List the files to process without writing results.
 for datafile in "$@"
 do
     echo $datfile
-    bash goostats.sh $datafile stats-$datafile
 done
 ```
 

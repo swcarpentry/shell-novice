@@ -599,8 +599,8 @@ $ for datafile in NENE*A.txt NENE*B.txt
 
 ```output
 NENE01729A.txt stats-NENE01729A.txt
-NENE01736A.txt stats-NENE01729A.txt
-NENE01751A.txt stats-NENE01729A.txt
+NENE01736A.txt stats-NENE01736A.txt
+NENE01751A.txt stats-NENE01751A.txt
 ...
 NENE02040B.txt stats-NENE02040B.txt
 NENE02043B.txt stats-NENE02043B.txt
@@ -623,10 +623,13 @@ $ for datafile in NENE*A.txt NENE*B.txt; do echo $datafile stats-$datafile; done
 ```
 
 Using the <kbd>←</kbd>,
-Nelle navigates to the `echo` command and changes it to `bash goostats.sh`:
+Nelle navigates to the `echo` command and changes it to `bash goostats.sh`.
+For this trial run she also changes the output prefix to `trial-`.
+The script refuses to overwrite an existing file, so this keeps the
+`stats-` names available for the final run:
 
 ```bash
-$ for datafile in NENE*A.txt NENE*B.txt; do bash goostats.sh $datafile stats-$datafile; done
+$ for datafile in NENE*A.txt NENE*B.txt; do bash goostats.sh $datafile trial-$datafile; done
 ```
 
 When she presses <kbd>Enter</kbd>,
@@ -636,7 +639,7 @@ After a moment, Nelle realizes that since her script doesn't print anything to t
 any longer, she has no idea whether it is running, much less how quickly.
 She kills the running command by typing <kbd>Ctrl</kbd>\+<kbd>C</kbd>,
 uses <kbd>↑</kbd> to repeat the command,
-and edits it to read:
+adds an `echo` to show progress, and changes the output prefix back to `stats-`:
 
 ```bash
 $ for datafile in NENE*A.txt NENE*B.txt; do echo $datafile;
@@ -691,14 +694,15 @@ $ history | tail -n 5
 ```output
 456  for datafile in NENE*A.txt NENE*B.txt; do   echo $datafile stats-$datafile; done
 457  for datafile in NENE*A.txt NENE*B.txt; do echo $datafile stats-$datafile; done
-458  for datafile in NENE*A.txt NENE*B.txt; do bash goostats.sh $datafile stats-$datafile; done
+458  for datafile in NENE*A.txt NENE*B.txt; do bash goostats.sh $datafile trial-$datafile; done
 459  for datafile in NENE*A.txt NENE*B.txt; do echo $datafile; bash goostats.sh $datafile
 stats-$datafile; done
 460  history | tail -n 5
 ```
 
-then she can re-run `goostats.sh` on the files simply by typing
-`!459`.
+then typing `!459` would repeat the last loop. Nelle doesn't do this now:
+the `stats-` files already exist. To run the analysis again, she can recall
+the loop with the up arrow and choose a new output prefix.
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
