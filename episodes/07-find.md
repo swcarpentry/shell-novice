@@ -384,6 +384,9 @@ of the four sisters is mentioned?
 Hint: one solution might employ
 the commands `grep` and `wc` and a `|`, while another might utilize
 `grep` options.
+Because a sister's name can appear more than once on the same line, use
+`man grep` or `grep --help` to look up options for printing only the matching
+parts of each line (one match per line) or counting matching lines.
 There is often more than one way to solve a programming task, so a
 particular solution is usually chosen based on a combination of
 yielding the correct result, elegance, readability, and speed.
@@ -400,19 +403,27 @@ do
 done
 ```
 
+Here, `-w` matches whole words only (so `Jo` does not match words like `John`),
+and `-o` (`--only-matching`) prints only the matched text, placing each match
+on its own line instead of printing the whole line. Piping that output to
+`wc -l` counts every individual mention, including when a name appears more
+than once on the same line (such as `"Jo!  Jo!  Where are you?"`).
+
 Alternative, slightly inferior solution:
 
 ```source
 for sis in Jo Meg Beth Amy
 do
     echo $sis:
-    grep -ocw $sis LittleWomen.txt
+    grep -cw $sis LittleWomen.txt
 done
 ```
 
-This solution is inferior because `grep -c` only reports the number of lines matched.
-The total number of matches reported by this method will be lower if there is more
-than one match per line.
+This solution is inferior because `grep -c` (`--count`) only reports the number
+of matching lines rather than the total number of matches (and ignores `-o`
+even if both flags are given). The count reported by this method will be lower
+whenever a name appears more than once on a line (for example, `Jo` is counted
+1347 times instead of 1355).
 
 Perceptive observers may have noticed that character names sometimes appear in all-uppercase
 in chapter titles (e.g. 'MEG GOES TO VANITY FAIR').

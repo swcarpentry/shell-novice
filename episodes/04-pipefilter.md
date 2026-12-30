@@ -23,6 +23,25 @@ exercises: 10
 Now that we know a few basic commands,
 we can finally look at the shell's most powerful feature:
 the ease with which it lets us combine existing programs in new ways.
+
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## Why Do Pipes Exist?
+
+Many command-line utilities are built around the Unix design principle of
+"do one thing and do it well". Rather than having a single complex program for
+every possible analysis task, the shell gives us small, focused tools (such as
+counting lines, sorting text, or selecting rows) that can be composed into
+custom workflows.
+
+When combining several commands, writing the result of each step to a separate
+temporary file quickly becomes cluttered and error-prone. In this episode, we
+first see how redirecting output to files works, and then introduce **pipes**
+(`|`), which pass one command's output directly into the next command without
+creating intermediate files.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 We'll start with the directory `shell-lesson-data/exercise-data/alkanes`
 that contains six files describing some simple organic molecules.
 The `.pdb` extension indicates that these files are in Protein Data Bank format,
